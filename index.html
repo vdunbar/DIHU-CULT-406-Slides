@@ -1704,7 +1704,7 @@ pre.mermaid[data-processed=true] { white-space: unset; }
 <h4 id="domains">Domains</h4>
 <p>A domain is a unique address. <strong>ubc.ca is a domain</strong>.</p>
 <p>We use the language of http to request the domain, ubc.ca. We see ubc.ca. The server looks up this name to find an actual address, called an <strong>IP Address</strong>. For ubc.ca this address is <a data-from-md title='http://52.223.56.149' href='http://52.223.56.149'>52.223.56.149</a>. You can click that link, or put this number in your browser and it will resolve to ubc.ca.</p>
-<p>Every domain is unique and every IP Address associated with a domain is unique. We run this parallel system, because humans like words and computers like numbers.</p>
+<p>Every domain is unique and every IP Address associated with a domain is unique. We run this parallel system because humans like words and computers like numbers.</p>
 <div class="joplin-table-wrapper">
 <table>
 <thead>
@@ -1716,7 +1716,7 @@ pre.mermaid[data-processed=true] { white-space: unset; }
 <tbody>
 <tr>
 <td style="text-align:left">ubc.ca</td>
-<td style="text-align:left">2.223.56.149</td>
+<td style="text-align:left">52.223.56.149</td>
 </tr>
 </tbody>
 </table>
@@ -1738,7 +1738,7 @@ pre.mermaid[data-processed=true] { white-space: unset; }
 <tbody>
 <tr>
 <td style="text-align:left">ubc.ca</td>
-<td style="text-align:left">2.223.56.149</td>
+<td style="text-align:left">52.223.56.149</td>
 <td>index.html</td>
 </tr>
 </tbody>
@@ -1809,7 +1809,7 @@ pre.mermaid[data-processed=true] { white-space: unset; }
 </ul>
 <hr>
 <h3 id="the-html">The html <body class="jop-noMdConv"></h3>
-<p>The body tags, <code class="inline-code">&lt;body&gt;&lt;/body&gt;</code> contain the actual structure of the document. We'll come back to the <code class="inline-code">&lt;head&gt;&lt;/head&gt;</code> tag shortly.</p>
+<p>The body tags, <code class="inline-code">&lt;body&gt;&lt;/body&gt;</code> contain the actual structure of the document.</p>
 <p>The kinds of structures allowed in an html file are the same as we'd expect in most any word processing file, with a few small distinctions.</p>
 <p>Tags can be broken down into structural tags and formatting tags:</p>
 <p><strong>An example of structural tags</strong>:</p>
@@ -1865,7 +1865,7 @@ pre.mermaid[data-processed=true] { white-space: unset; }
 </tr>
 <tr>
 <td style="text-align:left"><code class="inline-code">&lt;i&gt;&lt;/i&gt;</code></td>
-<td style="text-align:left">Defines italicied text.</td>
+<td style="text-align:left">Defines italicized text.</td>
 </tr>
 <tr>
 <td style="text-align:left"><code class="inline-code">&lt;a&gt;&lt;/a&gt;</code></td>
@@ -2159,7 +2159,7 @@ Disallow: /report/</pre><pre class="hljs"><code>Sitemap: https://archive.org/sit
 User-agent: *
 Disallow: /control/
 Disallow: /report/</code></pre></div>
-<p>The <code class="inline-code">User-agent</code> statement is used to target specific bots, where the <code class="inline-code">*</code> means every bot. The <code class="inline-code">Disallow</code> statement is used to say where in the hierarchy of the site they should not wonder.</p>
+<p>The <code class="inline-code">User-agent</code> statement is used to target specific bots, where the <code class="inline-code">*</code> means every bot. The <code class="inline-code">Disallow</code> statement is used to say where in the hierarchy of the site they should not wander.</p>
 <p>We will review these robots.txt files in more detail in class.</p>
 <hr>
 <h3 id="web-scraping-basics">Web Scraping Basics</h3>
@@ -2173,7 +2173,7 @@ Disallow: /report/</code></pre></div>
 <li>We reformat this information for further analysis, maybe saving it as an Excel, or Excel compatable file.</li>
 </ol>
 <p>We use a web browser to help us understand the structure of the webpage, but we do all the work in something like Python.</p>
-<p>Over the next several slides, we review each of these steps, with an example.</p>
+<p>Over the next several slides, we review steps 1 through 4, with an example.</p>
 <hr>
 <h3 id="an-example-web-scrape">An Example Web Scrape</h3>
 <p>We will do this together in class, but I ask that you have a quick review of what's here to get a 'feel' for what we'll be doing.</p>
@@ -2189,21 +2189,16 @@ Disallow: /report/</code></pre></div>
 <h3 id="step-1-get-python-ready-to-handle-our-task">Step 1: Get Python Ready to Handle Our Task</h3>
 <p>Python does not have out of the box abilities to handle web scraping, so we are reliant on using 'add on' packages.</p>
 <ul>
-<li><code class="inline-code">requests</code> handles the calls to the server, requesting the webpage, and returning html. Steps 1 and 2 above.</li>
-<li><code class="inline-code">BeautifulSoup</code> handles extracting the data from the html returned by <code class="inline-code">reqeusts</code>. Steps 3 and 4 above.</li>
-<li><code class="inline-code">time</code> allows us to add pauses to our requests. This helps step 2 above not break.</li>
-<li><code class="inline-code">pandas</code> allows us to work with our data in an Excel like format. Step 5 above.</li>
+<li><code class="inline-code">requests</code> handles the calls to the server, requesting the webpage, and returning html.</li>
+<li><code class="inline-code">BeautifulSoup</code> handles extracting the data from the html returned by <code class="inline-code">reqeusts</code>.</li>
 </ul>
 <p>Each of these addons is called a 'library'. We can read the import as 'from {this library}, import {these tools}, as {this shortened reference name}.</p>
 <p>When you want all the tools, you don't need <code class="inline-code">from</code>, and if you don't want to reference the library by a different name, you don't need <code class="inline-code">as</code>.</p>
-<p>This is the Python code that imports these extra add ons. All code will appear in one of these code boxes in these slides.</p>
+<p>This is the Python code that imports these extra add ons.</p>
 <div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">import requests
-from bs4 import BeautifulSoup as bs
-from time import sleep
-import pandas as pd</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> requests
-<span class="hljs-keyword">from</span> bs4 <span class="hljs-keyword">import</span> BeautifulSoup <span class="hljs-keyword">as</span> bs
-<span class="hljs-keyword">from</span> time <span class="hljs-keyword">import</span> sleep
-<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd</code></pre></div>
+from bs4 import BeautifulSoup as bs</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> requests
+<span class="hljs-keyword">from</span> bs4 <span class="hljs-keyword">import</span> BeautifulSoup <span class="hljs-keyword">as</span> bs</code></pre></div>
+<p>All code will appear in one of these styled code boxes in these slides.</p>
 <hr>
 <h4 id="making-a-request">Making a Request</h4>
 <p>When requesting a webpage from a server, the server expects you to identify what application is making the request. This information is passed from your machine to the server in what is called a 'Header', i.e. a preamble to the actual request for the webpage.</p>
@@ -2467,7 +2462,6 @@ webpage = <span class="hljs-string">&quot;https://web.archive.org/web/2008101811
         <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
         
 html = get_webpage(webpage)</code></pre></div>
-<p>Going forward, we'll start these summary scripts from the line <code class="inline-code">html = get_webpage(webpage)</code>.</p>
 <hr>
 <h3 id="step-3-extracting-the-data">Step 3 Extracting the Data</h3>
 <p>Now that we have our webpage in a text based format, we can extract the information or data of interest. Here, specifically, I'm interested in getting the list of featured directors.</p>
@@ -2547,13 +2541,61 @@ len(html_tables)</pre><pre class="hljs"><code>html_tables = html_soup.select(<sp
 <div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="text" data-joplin-source-open="```text&#10;" data-joplin-source-close="&#10;```">3</pre><pre class="hljs"><code>3</code></pre></div>
 <hr>
 <p>Let's review all the code to date.</p>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">html = get_webpage(webpage)
+<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">import requests
+from bs4 import BeautifulSoup as bs
+from time import sleep
+import pandas as pd
+
+HEADERS = {
+    &quot;User-Agent&quot;: (
+        &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) &quot;
+        &quot;AppleWebKit/537.36 (KHTML, like Gecko) &quot;
+        &quot;Chrome/128.0 Safari/537.36&quot;
+    )
+}
+
+webpage = &quot;https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e&quot;
+
+def get_webpage(webpage):
+    try:
+        response = requests.get(webpage, headers=HEADERS, timeout=30)
+        response.raise_for_status()
+        return response.text
+    except requests.RequestException as e:
+        print(f&quot;Request failed: {e}&quot;)
+        return None
+        
+html = get_webpage(webpage)
 
 html_soup = BeautifulSoup(html, &quot;html.parser&quot;)
 
 html_tables = html_soup.select(&quot;table&quot;)
 
-len(html_tables)</pre><pre class="hljs"><code>html = get_webpage(webpage)
+len(html_tables)</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> requests
+<span class="hljs-keyword">from</span> bs4 <span class="hljs-keyword">import</span> BeautifulSoup <span class="hljs-keyword">as</span> bs
+<span class="hljs-keyword">from</span> time <span class="hljs-keyword">import</span> sleep
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+HEADERS = {
+    <span class="hljs-string">&quot;User-Agent&quot;</span>: (
+        <span class="hljs-string">&quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) &quot;</span>
+        <span class="hljs-string">&quot;AppleWebKit/537.36 (KHTML, like Gecko) &quot;</span>
+        <span class="hljs-string">&quot;Chrome/128.0 Safari/537.36&quot;</span>
+    )
+}
+
+webpage = <span class="hljs-string">&quot;https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_webpage</span>(<span class="hljs-params">webpage</span>):
+    <span class="hljs-keyword">try</span>:
+        response = requests.get(webpage, headers=HEADERS, timeout=<span class="hljs-number">30</span>)
+        response.raise_for_status()
+        <span class="hljs-keyword">return</span> response.text
+    <span class="hljs-keyword">except</span> requests.RequestException <span class="hljs-keyword">as</span> e:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Request failed: <span class="hljs-subst">{e}</span>&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        
+html = get_webpage(webpage)
 
 html_soup = BeautifulSoup(html, <span class="hljs-string">&quot;html.parser&quot;</span>)
 
@@ -2739,12 +2781,14 @@ for row in range(len(director_row.select(&quot;td&quot;))): # for each row in ou
      <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;director_search.php?director=sophie-bissonnette<span class="hljs-symbol">&amp;amp;</span>lang=e&quot;</span>&gt;</span>
       &lt;s</code></pre></div>
 <hr>
-<h4 id="step-335-extract-the-text">Step 3.3.5: Extract the Text</h4>
+<h4 id="step-35-extract-the-text">Step 3.5: Extract the Text</h4>
 <p>We can see that the director information is in the third cell and that each director's name is nested in an <code class="inline-code">&lt;a&gt;</code> tag and then in a <code class="inline-code">&lt;strong&gt;</code> tag. We don't need to worry about the <code class="inline-code">&lt;strong&gt;</code> tag here. However, like before, we begin by 'plucking' out this content into a list and then looping over it. Here, when looping, we use <code class="inline-code">get_text()</code> that extracts the text contained within a tag.</p>
 <div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">director_links = director_row.select(&quot;td&quot;)[2].select(&quot;a&quot;)</pre><pre class="hljs"><code>director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</span>)[<span class="hljs-number">2</span>].select(<span class="hljs-string">&quot;a&quot;</span>)</code></pre></div>
 <div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">for link in director_links:
     print(link.get_text())</pre><pre class="hljs"><code><span class="hljs-keyword">for</span> link <span class="hljs-keyword">in</span> director_links:
     <span class="hljs-built_in">print</span>(link.get_text())</code></pre></div>
+<p>We see the output of this on the next slide, the penultimate slide, yes, you're almost there.</p>
+<p>And on the last slide, the necessary code that gets us there (we drop some of the investigatory counting for the sake of simplicity).</p>
 <hr>
 <ul>
 <li>Paule Baillargeon</li>
@@ -2771,179 +2815,77 @@ for row in range(len(director_row.select(&quot;td&quot;))): # for each row in ou
 <li>Sandy Wilson</li>
 </ul>
 <hr>
-<h2 id="multiple-web-pages">Multiple Web Pages</h2>
-<p>We now have what we need to be able to get data from multiple web pages so that, for example, we can see how the list of featured directors has changed over time.</p>
-<p>To do this we:</p>
-<ul>
-<li>Create a list of urls to visit. Here, to our 2008 capture, we add a 2018 and a 2025 capture.</li>
-<li>Loop over that list, performing a request for each one, giving us a list of three webpages</li>
-<li>Loop over that list, extracting the data from each webpage</li>
-<li>Store the output in an Excel like format</li>
-<li>Export the results so that we can investigate the changes in Excel</li>
-</ul>
-<h3 id="step-1-create-a-list-of-pages">Step 1: Create a List of Pages</h3>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">webpages = [webpage, &quot;https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e&quot;, &quot;https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e&quot;]
-print(webpages)</pre><pre class="hljs"><code>webpages = [webpage, <span class="hljs-string">&quot;https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e&quot;</span>, <span class="hljs-string">&quot;https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e&quot;</span>]
-<span class="hljs-built_in">print</span>(webpages)</code></pre></div>
-<pre><code>['https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e']
-</code></pre>
-<h3 id="step-2-request-each-webpage">Step 2: Request Each Webpage</h3>
-<p>Before we can run our for loop, we need to create a placeholder for the data in the for loop to be put. This is like making sure that there is a designated spot on your bookshelf before going out and buying new books. We also need to leave a pause between our requests to the internet archive.</p>
-<p>Once that loop is done, we print each page to validate our results.</p>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">html = [] # empty list to hold the responses from our requests
+<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">import requests
+from bs4 import BeautifulSoup as bs
+from time import sleep
+import pandas as pd
 
-for url in range(len(webpages)): # for each url in our list of webpages
-    html.append(get_webpage(webpages[url])) # use the get_webpage function to request the content and append that content to the html list above
-    sleep(1) # wait for one second before requesting the next webpage</pre><pre class="hljs"><code>html = [] <span class="hljs-comment"># empty list to hold the responses from our requests</span>
-
-<span class="hljs-keyword">for</span> url <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(webpages)): <span class="hljs-comment"># for each url in our list of webpages</span>
-    html.append(get_webpage(webpages[url])) <span class="hljs-comment"># use the get_webpage function to request the content and append that content to the html list above</span>
-    sleep(<span class="hljs-number">1</span>) <span class="hljs-comment"># wait for one second before requesting the next webpage</span></code></pre></div>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">for i in range(len(html)):
-    print(html[i][0:300])
-
-# this is the same as
-# print(html[0][0:300])
-# print(html[1][0:300])
-# print(html[2][0:300])</pre><pre class="hljs"><code><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(html)):
-    <span class="hljs-built_in">print</span>(html[i][<span class="hljs-number">0</span>:<span class="hljs-number">300</span>])
-
-<span class="hljs-comment"># this is the same as</span>
-<span class="hljs-comment"># print(html[0][0:300])</span>
-<span class="hljs-comment"># print(html[1][0:300])</span>
-<span class="hljs-comment"># print(html[2][0:300])</span></code></pre></div>
-<pre><code>&lt;html&gt;
-&lt;script type=&quot;text/javascript&quot; src=&quot;https://web-static.archive.org/_static/js/bundle-playback.js?v=uno-E0Ro&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
-&lt;script type=&quot;text/javascript&quot; src=&quot;https://web-static.archive.org/_static/js/wombat.js?v=o9P2E1FK&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
-&lt;script&gt;window.RufflePlayer=wind
-&lt;html&gt;
-&lt;script type=&quot;text/javascript&quot; src=&quot;https://web-static.archive.org/_static/js/bundle-playback.js?v=uno-E0Ro&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
-&lt;script type=&quot;text/javascript&quot; src=&quot;https://web-static.archive.org/_static/js/wombat.js?v=o9P2E1FK&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
-&lt;script&gt;window.RufflePlayer=wind
-&lt;html&gt;
-&lt;script type=&quot;text/javascript&quot; src=&quot;https://web-static.archive.org/_static/js/bundle-playback.js?v=uno-E0Ro&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
-&lt;script type=&quot;text/javascript&quot; src=&quot;https://web-static.archive.org/_static/js/wombat.js?v=o9P2E1FK&quot; charset=&quot;utf-8&quot;&gt;&lt;/script&gt;
-&lt;script&gt;window.RufflePlayer=wind
-</code></pre>
-<h3 id="step-3-make-soup">Step 3: Make Soup</h3>
-<p>Again, because we're looping over <code class="inline-code">html</code> and storing the output from each item within the <code class="inline-code">html</code> list, we need a placeholder.</p>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">html_soup = []
-
-for i in range(len(html)):
-    html_soup.append(BeautifulSoup(html[i], &quot;html.parser&quot;))</pre><pre class="hljs"><code>html_soup = []
-
-<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(html)):
-    html_soup.append(BeautifulSoup(html[i], <span class="hljs-string">&quot;html.parser&quot;</span>))</code></pre></div>
-<h3 id="step-4-extract-the-data">Step 4: Extract the Data</h3>
-<p>We already know where the featured directors information is, so we can jump right into looping over the 'soup' and pulling out the names. There's one extra step here though, as we need to make sure that we know which year each name belongs to; to do this, we'll pair each name with the url that it was pulled from, as the url contains the date and time that the Internet Archive crawled the page. We store the information as a list of <code class="inline-code">key: value</code> pairs, where the key is the url and the value is the name.</p>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">directors = []
-
-for i in range(len(html_soup)):
-    links = html_soup[i].select(&quot;table&quot;)[1].select(&quot;td&quot;)[2].select(&quot;a&quot;)
-    year = webpages[i]
-    for i in range(len(links)):
-        directors.append({&quot;site&quot;: year, &quot;name&quot;: links[i].get_text()})
-
-print(directors)</pre><pre class="hljs"><code>directors = []
-
-<span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(html_soup)):
-    links = html_soup[i].select(<span class="hljs-string">&quot;table&quot;</span>)[<span class="hljs-number">1</span>].select(<span class="hljs-string">&quot;td&quot;</span>)[<span class="hljs-number">2</span>].select(<span class="hljs-string">&quot;a&quot;</span>)
-    year = webpages[i]
-    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(links)):
-        directors.append({<span class="hljs-string">&quot;site&quot;</span>: year, <span class="hljs-string">&quot;name&quot;</span>: links[i].get_text()})
-
-<span class="hljs-built_in">print</span>(directors)</code></pre></div>
-<pre><code>[{'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Paule Baillargeon'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Janis Cole'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Holly Dale'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Mireille Dansereau'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Evelyn Lambart'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Micheline Lanctôt'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Caroline Leaf'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Deepa Mehta'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Alanis Obomsawin'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Anne Claire Poirier'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Sarah Polley'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Léa Pool'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Patricia Rozema'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Bonnie Sherr Klein'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Nell Shipman'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Mina Shum'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Anne Wheeler'}, {'site': 'https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e', 'name': 'Joyce Wieland'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Paule Baillargeon'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Sophie Bissonnette'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Janis Cole'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Holly Dale'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Mireille Dansereau'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Evelyn Lambart'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Micheline Lanctôt'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Caroline Leaf'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Jane Marsh'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Deepa Mehta'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Ruba Nadda'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Alanis Obomsawin'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Anne Claire Poirier'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Sarah Polley'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Léa Pool'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Patricia Rozema'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Cynthia Scott'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Bonnie Sherr Klein'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Nell Shipman'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Mina Shum'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Anne Wheeler'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Joyce Wieland'}, {'site': 'https://web.archive.org/web/20180315133241/http://femfilm.ca/index.php?lang=e', 'name': 'Sandy Wilson'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Paule Baillargeon'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Sophie Bissonnette'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Mireille Dansereau'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Danis Goulet'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Evelyn Lambart'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Micheline Lanctôt'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Caroline Leaf'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Jane Marsh'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Stella Meghie'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Deepa Mehta'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Ruba Nadda'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Alanis Obomsawin'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Anne Claire Poirier'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Sarah Polley'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Léa Pool'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Patricia Rozema'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Bonnie Sherr Klein'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Domee Shi'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Nell Shipman'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Mina Shum'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Anne Wheeler'}, {'site': 'https://web.archive.org/web/20250318010341/https://femfilm.ca/index.php?lang=e', 'name': 'Joyce Wieland'}]
-</code></pre>
-<h3 id="step-5-make-it-look-like-excel">Step 5: Make it Look Like Excel</h3>
-<p>To do this, we use <code class="inline-code">pandas</code> and create a dataframe, which mimics the look and operations of a spreadsheet.</p>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">directors_df = pd.DataFrame(directors)</pre><pre class="hljs"><code>directors_df = pd.DataFrame(directors)</code></pre></div>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">directors_df</pre><pre class="hljs"><code>directors_df</code></pre></div>
-<div class="jop-noMdConv">
-<style scoped="" class="jop-noMdConv">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-<pre><code>.dataframe tbody tr th {
-    vertical-align: top;
+HEADERS = {
+    &quot;User-Agent&quot;: (
+        &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) &quot;
+        &quot;AppleWebKit/537.36 (KHTML, like Gecko) &quot;
+        &quot;Chrome/128.0 Safari/537.36&quot;
+    )
 }
 
-.dataframe thead th {
-    text-align: right;
+webpage = &quot;https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e&quot;
+
+def get_webpage(webpage):
+    try:
+        response = requests.get(webpage, headers=HEADERS, timeout=30)
+        response.raise_for_status()
+        return response.text
+    except requests.RequestException as e:
+        print(f&quot;Request failed: {e}&quot;)
+        return None
+        
+html = get_webpage(webpage)
+
+html_soup = BeautifulSoup(html, &quot;html.parser&quot;)
+
+html_tables = html_soup.select(&quot;table&quot;)
+
+director_row = html_tables[1].select(&quot;tr&quot;)[0]
+
+director_links = director_row.select(&quot;td&quot;)[2].select(&quot;a&quot;)
+
+for link in director_links:
+    print(link.get_text())</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> requests
+<span class="hljs-keyword">from</span> bs4 <span class="hljs-keyword">import</span> BeautifulSoup <span class="hljs-keyword">as</span> bs
+<span class="hljs-keyword">from</span> time <span class="hljs-keyword">import</span> sleep
+<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
+
+HEADERS = {
+    <span class="hljs-string">&quot;User-Agent&quot;</span>: (
+        <span class="hljs-string">&quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64) &quot;</span>
+        <span class="hljs-string">&quot;AppleWebKit/537.36 (KHTML, like Gecko) &quot;</span>
+        <span class="hljs-string">&quot;Chrome/128.0 Safari/537.36&quot;</span>
+    )
 }
-</code></pre>
-</style>
-<table border="1" class="dataframe jop-noMdConv">
-  <thead class="jop-noMdConv">
-    <tr style="text-align: right;" class="jop-noMdConv">
-      <th class="jop-noMdConv"></th>
-      <th class="jop-noMdConv">site</th>
-      <th class="jop-noMdConv">name</th>
-    </tr>
-  </thead>
-  <tbody class="jop-noMdConv">
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">0</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20081018114401/htt...</td>
-      <td class="jop-noMdConv">Paule Baillargeon</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">1</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20081018114401/htt...</td>
-      <td class="jop-noMdConv">Janis Cole</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">2</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20081018114401/htt...</td>
-      <td class="jop-noMdConv">Holly Dale</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">3</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20081018114401/htt...</td>
-      <td class="jop-noMdConv">Mireille Dansereau</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">4</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20081018114401/htt...</td>
-      <td class="jop-noMdConv">Evelyn Lambart</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">...</th>
-      <td class="jop-noMdConv">...</td>
-      <td class="jop-noMdConv">...</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">58</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20250318010341/htt...</td>
-      <td class="jop-noMdConv">Domee Shi</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">59</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20250318010341/htt...</td>
-      <td class="jop-noMdConv">Nell Shipman</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">60</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20250318010341/htt...</td>
-      <td class="jop-noMdConv">Mina Shum</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">61</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20250318010341/htt...</td>
-      <td class="jop-noMdConv">Anne Wheeler</td>
-    </tr>
-    <tr class="jop-noMdConv">
-      <th class="jop-noMdConv">62</th>
-      <td class="jop-noMdConv">https://web.archive.org/web/20250318010341/htt...</td>
-      <td class="jop-noMdConv">Joyce Wieland</td>
-    </tr>
-  </tbody>
-</table>
-<p class="jop-noMdConv">63 rows &times; 2 columns</p>
-</div>
-<h3 id="step-6-export-the-data">Step 6: Export the Data</h3>
-<p>Here we use <code class="inline-code">to_csv</code> to write our dataframe to csv, which can be opened by Excel.</p>
-<div class="joplin-editable"><pre class="joplin-source" hidden data-joplin-language="python" data-joplin-source-open="```python&#10;" data-joplin-source-close="&#10;```">directors_df.to_csv('directors.csv', index=False)</pre><pre class="hljs"><code>directors_df.to_csv(<span class="hljs-string">&#x27;directors.csv&#x27;</span>, index=<span class="hljs-literal">False</span>)</code></pre></div>
+
+webpage = <span class="hljs-string">&quot;https://web.archive.org/web/20081018114401/http://femfilm.ca/index.php?lang=e&quot;</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_webpage</span>(<span class="hljs-params">webpage</span>):
+    <span class="hljs-keyword">try</span>:
+        response = requests.get(webpage, headers=HEADERS, timeout=<span class="hljs-number">30</span>)
+        response.raise_for_status()
+        <span class="hljs-keyword">return</span> response.text
+    <span class="hljs-keyword">except</span> requests.RequestException <span class="hljs-keyword">as</span> e:
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Request failed: <span class="hljs-subst">{e}</span>&quot;</span>)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        
+html = get_webpage(webpage)
+
+html_soup = BeautifulSoup(html, <span class="hljs-string">&quot;html.parser&quot;</span>)
+
+html_tables = html_soup.select(<span class="hljs-string">&quot;table&quot;</span>)
+
+director_row = html_tables[<span class="hljs-number">1</span>].select(<span class="hljs-string">&quot;tr&quot;</span>)[<span class="hljs-number">0</span>]
+
+director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</span>)[<span class="hljs-number">2</span>].select(<span class="hljs-string">&quot;a&quot;</span>)
+
+<span class="hljs-keyword">for</span> link <span class="hljs-keyword">in</span> director_links:
+    <span class="hljs-built_in">print</span>(link.get_text())</code></pre></div>
 </div></div>
 					</body>
 				</html>
