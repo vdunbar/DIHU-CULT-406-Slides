@@ -5,10 +5,10 @@
 						<meta charset="UTF-8">
 						<meta name="viewport" content="width=device-width, initial-scale=1" />
 						<script type="application/javascript" src="pluginAssets/mermaid/mermaid.min.js"></script><script type="application/javascript" src="pluginAssets/mermaid/mermaid_render.js"></script><link rel="stylesheet" href="pluginAssets/highlight.js/atom-one-light.css">
-						<title>DIHU 406 Slides New</title>
+						<title>DIHU-406_Slides_Single-Web-Page</title>
 					
 					<script>
-						window.presentationSettings = {"scrollsOverflow":true,"showSpeakerNotes":false,"theme":"match-joplin","slideNumbers":"unset","printView":false}
+						window.presentationSettings = {"scrollsOverflow":true,"showSpeakerNotes":false,"theme":"match-joplin","slideNumbers":"c/t","printView":false}
 					</script>
 				
 				<script>var exports={};const isPrintView=location.href.endsWith("?print"),loadPromise=new Promise((e=>{document.addEventListener("DOMContentLoaded",(()=>e()))}));loadPromise.then((()=>{document.body.classList.add("loaded-exported-presentation"),window.onbeforeunload=()=>{}}));const openNewTab=window.open;window.webviewApi={postMessage:async e=>{if("getInitialData"===e.type){await loadPromise;let e="";const n=document.querySelector("#rendered-md");return n?e=n.innerHTML:(e=document.body.innerHTML,document.body.replaceChildren()),{type:"initialDataResponse",initialData:e,settings:{...window.presentationSettings,printView:isPrintView}}}"print"!==e.type||isPrintView?"openLink"===e.type&&openNewTab(e.href,"_blank"):location.href+="?print"},onMessage:e=>{}};</script>
@@ -1072,7 +1072,7 @@ a {
 			
 </head>
 					<body>
-						<div class="exported-note"><div class="exported-note-title">DIHU 406 Slides New</div>
+						<div class="exported-note"><div class="exported-note-title">DIHU-406_Slides_Single-Web-Page</div>
 
 <style>
 		/* https://necolas.github.io/normalize.css/ */
@@ -2181,7 +2181,6 @@ Disallow: /report/</code></pre></div>
 <hr>
 <h3 id="python">Python</h3>
 <p>When we do this in class, we'll be using a Python notebook, which allows for writing a narrative, or a description of what is happening, around the actual code that we will be running. In these slides, I've modified that narrative portion slightly.</p>
-<p>You also have access to the this Python notebook through Canvas.</p>
 <p>Python is a very popular programming language, used widely both in development and in academia. Day to day, we provide instructions to our computer with a keyboard and mouse. Using a programming language, we provide instructions using typed statements.</p>
 <p>When what we are doing is repetitive, programming the instructions makes the work easier for us. In this 'toy' example, the utility might not seem evident at first, since we're only scraping one page. But the learning journey must start somewhere!</p>
 <p>As we progress through, imagine you wanted to scrape the last 18 years of records from femflim.ca. Using what we build here, you can then deploy this to gather that information will little additional work.</p>
@@ -2479,7 +2478,7 @@ html = get_webpage(webpage)</code></pre></div>
 <li>There is no class or ID attached to any of these tags to help us out.</li>
 </ul>
 <p>Without classes or IDs, we use the <code class="inline-code">&lt;table&gt;</code> and <code class="inline-code">&lt;a&gt;</code> tags to help us pull out all the director names.</p>
-<p><img src="../../_resources/317e32fe40474346a1054c6efc95e977.svg" alt="Freehand Drawing.svg"></p>
+<img src="https://cdn.jsdelivr.net/gh/vdunbar/DIHU-CULT-406-Slides/images/html-inspection.png" class="jop-noMdConv"/>
 <hr>
 <h4 id="step-32-make-soup">Step 3.2: Make Soup</h4>
 <p>Making soup refers to using <code class="inline-code">BeautifulSoup</code> to work with <code class="inline-code">html</code>.</p>
@@ -2700,7 +2699,7 @@ html_tables = html_soup.select(<span class="hljs-string">&quot;table&quot;</span
 <p>When writing html, first one describes a table tow, <code class="inline-code">&lt;tr&gt;</code>, and then breaks down the row into cells, <code class="inline-code">&lt;td&gt;</code>, which effectively creates columns. We will drill down into our table and figure out which rows, <code class="inline-code">&lt;tr&gt;</code>, and which cells, <code class="inline-code">&lt;td&gt;</code>, hold the information we want to collect.</p>
 <p>If we pull up our screenshot from an earlier slide, we can see this structure. Here we see the <code class="inline-code">&lt;table&gt;</code> tag, a <code class="inline-code">&lt;tbody&gt;</code> tag, a <code class="inline-code">&lt;tr&gt;</code> tag and then 3 <code class="inline-code">&lt;td&gt;</code> tags. This looks like a table with one row that is broken into three cells, or three columns.</p>
 <p>In the next slide, we use Python to confirm this, running almost the same code as we did for finding the table, so we'll be slightly less verbose.</p>
-<p><img src="../../_resources/317e32fe40474346a1054c6efc95e977.svg" alt="Freehand Drawing.svg"></p>
+<img src="https://cdn.jsdelivr.net/gh/vdunbar/DIHU-CULT-406-Slides/images/html-inspection.png" class="jop-noMdConv"/>
 <hr>
 <h5 id="counting-rows-columns">Counting Rows &amp; Columns</h5>
 <p>Like before, we need to find out how many rows there are and how many cells. And then we print out the content to ensure we have the right cell.</p>
