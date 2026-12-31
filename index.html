@@ -2959,7 +2959,6 @@ director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</s
       }
     });
 
-    // Small delay ensures Reveal.js has finished mutating the DOM
     setTimeout(() => {
       const slides = Array.from(document.querySelectorAll('.slides > section'));
 
@@ -2968,13 +2967,11 @@ director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</s
         // Skip Joplin's trailing "End of deck" slide
         if (text.toLowerCase() === 'end of deck') return;
 
-        // Use Reveal's own assigned index if present, otherwise fall back to DOM index
-        const slideIndex = sec.hasAttribute('data-index-h')
-          ? sec.getAttribute('data-index-h')
-          : idx;
+        // Slide 1 (idx 0) -> #/0 (also reachable at #/1), Slide 2 (idx 1) -> #/2, etc.
+        const slideIndex = idx === 0 ? 0 : idx + 1;
 
         const heading = sec.querySelector('h1, h2, h3, h4');
-        const title = heading ? heading.textContent.trim() : `Slide ${Number(slideIndex) + 1}`;
+        const title = heading ? heading.textContent.trim() : `Slide ${idx + 1}`;
 
         const li = document.createElement('li');
         const a = document.createElement('a');
@@ -2992,6 +2989,7 @@ director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</s
     }, 300);
   });
 </script>
+
 
 
 					</body>
