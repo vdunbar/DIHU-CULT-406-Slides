@@ -2886,6 +2886,29 @@ director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</s
 <span class="hljs-keyword">for</span> link <span class="hljs-keyword">in</span> director_links:
     <span class="hljs-built_in">print</span>(link.get_text())</code></pre></div>
 </div></div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.min.css">
+<script src="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.min.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    const initMenu = () => {
+      if (window.Reveal && typeof window.RevealMenu === 'function') {
+        Reveal.configure({
+          menu: {
+            titleSelector: 'h1, h2, h3, h4',
+            hideMissingTitles: true,
+            themes: false,
+            transitions: false
+          }
+        });
+        Reveal.registerPlugin(RevealMenu);
+      } else {
+        setTimeout(initMenu, 50);
+      }
+    };
+    initMenu();
+  });
+</script>
+
 					</body>
 				</html>
 			
