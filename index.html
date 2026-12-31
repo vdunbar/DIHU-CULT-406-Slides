@@ -2962,8 +2962,8 @@ director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</s
 
     const topSections = document.querySelectorAll('.reveal .slides > section');
     topSections.forEach((sec, hIdx) => {
-      const targetIdx = hIdx - 1;
-      if (targetIdx < 0) return; // Skips the leading offset item
+      const targetIdx = hIdx + 1;
+      //if (targetIdx < 0) return; // Skips the leading offset item
       const subSections = sec.querySelectorAll(':scope > section');
       if (subSections.length > 0) {
         subSections.forEach((sub, vIdx) => addEntry(sub, `#/${hIdx}/${vIdx}`, vIdx > 0));
