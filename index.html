@@ -2886,28 +2886,105 @@ director_links = director_row.select(<span class="hljs-string">&quot;td&quot;</s
 <span class="hljs-keyword">for</span> link <span class="hljs-keyword">in</span> director_links:
     <span class="hljs-built_in">print</span>(link.get_text())</code></pre></div>
 </div></div>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.min.css">
-<script src="https://cdn.jsdelivr.net/npm/reveal.js-menu@2.1.0/menu.min.js"></script>
+<style>
+  #joplin-toc-btn {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 9999;
+    background: rgba(30, 30, 30, 0.75);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 18px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  #joplin-toc-btn:hover { background: rgba(0, 0, 0, 0.9); }
+  #joplin-toc-drawer {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100%;
+    background: #1e1e1e;
+    color: #f0f0f0;
+    z-index: 10000;
+    overflow-y: auto;
+    transition: left 0.2s ease;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.4);
+    font-family: sans-serif;
+    padding: 16px;
+    box-sizing: border-box;
+  }
+  #joplin-toc-drawer.open { left: 0; }
+  #joplin-toc-drawer h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  #joplin-toc-list { list-style: none; padding: 0; margin: 0; }
+  #joplin-toc-list li { margin: 6px 0; }
+  #joplin-toc-list li.sub-slide { padding-left: 16px; font-size: 0.9em; }
+  #joplin-toc-list a {
+    color: #ddd;
+    text-decoration: none;
+    display: block;
+    padding: 4px 6px;
+    border-radius: 4px;
+  }
+  #joplin-toc-list a:hover { background: #333; color: #fff; }
+</style>
+
+<button id="joplin-toc-btn" title="Table of Contents (M)">☰</button>
+<div id="joplin-toc-drawer">
+  <h3><span>Contents</span><span id="joplin-toc-close" style="cursor:pointer">✕</span></h3>
+  <ul id="joplin-toc-list"></ul>
+</div>
+
 <script>
   window.addEventListener('load', () => {
-    const initMenu = () => {
-      if (window.Reveal && typeof window.RevealMenu === 'function') {
-        Reveal.configure({
-          menu: {
-            titleSelector: 'h1, h2, h3, h4',
-            hideMissingTitles: true,
-            themes: false,
-            transitions: false
-          }
-        });
-        Reveal.registerPlugin(RevealMenu);
-      } else {
-        setTimeout(initMenu, 50);
+    const drawer = document.getElementById('joplin-toc-drawer');
+    const list = document.getElementById('joplin-toc-list');
+    const toggle = () => drawer.classList.toggle('open');
+
+    document.getElementById('joplin-toc-btn').onclick = toggle;
+    document.getElementById('joplin-toc-close').onclick = toggle;
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'm' && !['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+        toggle();
       }
-    };
-    initMenu();
+    });
+
+    const topSections = document.querySelectorAll('.reveal .slides > section');
+    topSections.forEach((sec, hIdx) => {
+      const subSections = sec.querySelectorAll(':scope > section');
+      if (subSections.length > 0) {
+        subSections.forEach((sub, vIdx) => addEntry(sub, `#/${hIdx}/${vIdx}`, vIdx > 0));
+      } else {
+        addEntry(sec, `#/${hIdx}`, false);
+      }
+    });
+
+    function addEntry(section, hash, isSub) {
+      const heading = section.querySelector('h1, h2, h3, h4');
+      const title = heading ? heading.textContent.trim() : `Slide ${hash.replace('#/', '')}`;
+      const li = document.createElement('li');
+      if (isSub) li.className = 'sub-slide';
+      const a = document.createElement('a');
+      a.href = hash;
+      a.textContent = title;
+      a.onclick = () => drawer.classList.remove('open');
+      li.appendChild(a);
+      list.appendChild(li);
+    }
   });
 </script>
+
 
 					</body>
 				</html>
